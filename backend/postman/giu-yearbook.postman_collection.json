@@ -1,0 +1,1126 @@
+{
+  "info": {
+    "name": "GIU Yearbook API — Lab 9",
+    "description": "29 ordered integration requests for local Laravel + MySQL. Select real local PNG and TXT in Postman Desktop for requests 26 and 27; never run this collection against production.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.request.headers.upsert({ key: 'Accept', value: 'application/json' });"
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000/api"
+    },
+    {
+      "key": "studentId",
+      "value": ""
+    },
+    {
+      "key": "page1Ids",
+      "value": "[]"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Create Maya Hassan",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Maya Hassan\",\n  \"faculty\": \"Design\",\n  \"classYear\": 2027,\n  \"quote\": \"GIU Yearbook — Maya Hassan\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Created 201 and correct fields\",()=>{",
+              "  pm.response.to.have.status(201);",
+              "  const data=pm.response.json().data;",
+              "  const expected=JSON.parse(pm.request.body.raw);",
+              "  pm.expect(data.id).to.be.a(\"number\");",
+              "  pm.expect(data.name).to.eql(expected.name);",
+              "  pm.expect(data.faculty).to.eql(expected.faculty);",
+              "  pm.expect(data.classYear).to.eql(expected.classYear);",
+              "  pm.collectionVariables.set(\"studentId\",String(data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "02 Create Omar Farouk",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Omar Farouk\",\n  \"faculty\": \"Engineering\",\n  \"classYear\": 2026,\n  \"quote\": \"GIU Yearbook — Omar Farouk\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Created 201 and correct fields\",()=>{",
+              "  pm.response.to.have.status(201);",
+              "  const data=pm.response.json().data;",
+              "  const expected=JSON.parse(pm.request.body.raw);",
+              "  pm.expect(data.id).to.be.a(\"number\");",
+              "  pm.expect(data.name).to.eql(expected.name);",
+              "  pm.expect(data.faculty).to.eql(expected.faculty);",
+              "  pm.expect(data.classYear).to.eql(expected.classYear);",
+              "  pm.collectionVariables.set(\"studentId\",String(data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "03 Create Lina Adel",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Lina Adel\",\n  \"faculty\": \"Informatics\",\n  \"classYear\": 2028,\n  \"quote\": \"GIU Yearbook — Lina Adel\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Created 201 and correct fields\",()=>{",
+              "  pm.response.to.have.status(201);",
+              "  const data=pm.response.json().data;",
+              "  const expected=JSON.parse(pm.request.body.raw);",
+              "  pm.expect(data.id).to.be.a(\"number\");",
+              "  pm.expect(data.name).to.eql(expected.name);",
+              "  pm.expect(data.faculty).to.eql(expected.faculty);",
+              "  pm.expect(data.classYear).to.eql(expected.classYear);",
+              "  pm.collectionVariables.set(\"studentId\",String(data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "04 Create Karim Nabil",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Karim Nabil\",\n  \"faculty\": \"Business\",\n  \"classYear\": 2027,\n  \"quote\": \"GIU Yearbook — Karim Nabil\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Created 201 and correct fields\",()=>{",
+              "  pm.response.to.have.status(201);",
+              "  const data=pm.response.json().data;",
+              "  const expected=JSON.parse(pm.request.body.raw);",
+              "  pm.expect(data.id).to.be.a(\"number\");",
+              "  pm.expect(data.name).to.eql(expected.name);",
+              "  pm.expect(data.faculty).to.eql(expected.faculty);",
+              "  pm.expect(data.classYear).to.eql(expected.classYear);",
+              "  pm.collectionVariables.set(\"studentId\",String(data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "05 Create Salma Youssef",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Salma Youssef\",\n  \"faculty\": \"Design\",\n  \"classYear\": 2026,\n  \"quote\": \"GIU Yearbook — Salma Youssef\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Created 201 and correct fields\",()=>{",
+              "  pm.response.to.have.status(201);",
+              "  const data=pm.response.json().data;",
+              "  const expected=JSON.parse(pm.request.body.raw);",
+              "  pm.expect(data.id).to.be.a(\"number\");",
+              "  pm.expect(data.name).to.eql(expected.name);",
+              "  pm.expect(data.faculty).to.eql(expected.faculty);",
+              "  pm.expect(data.classYear).to.eql(expected.classYear);",
+              "  pm.collectionVariables.set(\"studentId\",String(data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "06 Create Youssef Tarek",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Youssef Tarek\",\n  \"faculty\": \"Engineering\",\n  \"classYear\": 2028,\n  \"quote\": \"GIU Yearbook — Youssef Tarek\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Created 201 and correct fields\",()=>{",
+              "  pm.response.to.have.status(201);",
+              "  const data=pm.response.json().data;",
+              "  const expected=JSON.parse(pm.request.body.raw);",
+              "  pm.expect(data.id).to.be.a(\"number\");",
+              "  pm.expect(data.name).to.eql(expected.name);",
+              "  pm.expect(data.faculty).to.eql(expected.faculty);",
+              "  pm.expect(data.classYear).to.eql(expected.classYear);",
+              "  pm.collectionVariables.set(\"studentId\",String(data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "07 Create Nour Hamdy",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nour Hamdy\",\n  \"faculty\": \"Informatics\",\n  \"classYear\": 2027,\n  \"quote\": \"GIU Yearbook — Nour Hamdy\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Created 201 and correct fields\",()=>{",
+              "  pm.response.to.have.status(201);",
+              "  const data=pm.response.json().data;",
+              "  const expected=JSON.parse(pm.request.body.raw);",
+              "  pm.expect(data.id).to.be.a(\"number\");",
+              "  pm.expect(data.name).to.eql(expected.name);",
+              "  pm.expect(data.faculty).to.eql(expected.faculty);",
+              "  pm.expect(data.classYear).to.eql(expected.classYear);",
+              "  pm.collectionVariables.set(\"studentId\",String(data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "08 Create Hana Mostafa",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Hana Mostafa\",\n  \"faculty\": \"Design\",\n  \"classYear\": 2028,\n  \"quote\": \"GIU Yearbook — Hana Mostafa\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Created 201 and correct fields\",()=>{",
+              "  pm.response.to.have.status(201);",
+              "  const data=pm.response.json().data;",
+              "  const expected=JSON.parse(pm.request.body.raw);",
+              "  pm.expect(data.id).to.be.a(\"number\");",
+              "  pm.expect(data.name).to.eql(expected.name);",
+              "  pm.expect(data.faculty).to.eql(expected.faculty);",
+              "  pm.expect(data.classYear).to.eql(expected.classYear);",
+              "  pm.collectionVariables.set(\"studentId\",String(data.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "09 List and pagination",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Page of 6 with correct fields\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  const b=pm.response.json();",
+              "  pm.expect(b.data).to.be.an(\"array\").with.length.at.most(6);",
+              "  pm.expect(b.meta.total).to.be.at.least(8);",
+              "  pm.expect(Object.keys(b.data[0]).sort()).to.eql([\"id\",\"name\",\"faculty\",\"classYear\",\"quote\",\"photo\",\"featured\"].sort());",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "10 Get student",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Correct student id\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(String(pm.response.json().data.id)).to.eql(pm.collectionVariables.get(\"studentId\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "11 PUT replace",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/{{studentId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Hana Updated\",\n  \"faculty\": \"Business\",\n  \"classYear\": 2029,\n  \"quote\": \"New quote\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"PUT replaces full student\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  const d=pm.response.json().data;",
+              "  pm.expect(d.name).to.eql(\"Hana Updated\");",
+              "  pm.expect(d.faculty).to.eql(\"Business\");",
+              "  pm.expect(d.classYear).to.eql(2029);",
+              "  pm.expect(d.quote).to.eql(\"New quote\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "12 PATCH featured",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/{{studentId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"featured\": true\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"PATCH preserves name\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  const d=pm.response.json().data;",
+              "  pm.expect(d.featured).to.eql(true);",
+              "  pm.expect(d.name).to.eql(\"Hana Updated\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "13 Missing required fields 422",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Bad request returns validation errors\",()=>{",
+              "  pm.response.to.have.status(422);",
+              "  pm.expect(pm.response.json().errors).to.have.all.keys(\"name\",\"faculty\",\"classYear\",\"quote\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "14 Filter by faculty",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students?faculty=Design&per_page=50"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Only Design students\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  const d=pm.response.json().data;",
+              "  pm.expect(d.length).to.be.above(0);",
+              "  d.forEach(s=>pm.expect(s.faculty).to.eql(\"Design\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "15 Search Maya",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students?search=maya"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Search finds Maya\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  const d=pm.response.json().data;",
+              "  pm.expect(d.length).to.be.above(0);",
+              "  d.forEach(s=>pm.expect(s.name.toLowerCase()).to.include(\"maya\"));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "16 Sort names A-Z",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students?sort=name&per_page=50"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Names sorted ascending\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  const names=pm.response.json().data.map(s=>s.name);",
+              "  pm.expect(names).to.eql([...names].sort((a,b)=>a.localeCompare(b)));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "17 Pagination page 1",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students?page=1&per_page=3"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"First page contains 3 students\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  const b=pm.response.json();",
+              "  pm.expect(b.meta.current_page).to.eql(1);",
+              "  pm.expect(b.meta.last_page).to.be.at.least(2);",
+              "  pm.expect(b.data).to.have.length(3);",
+              "  pm.collectionVariables.set(\"page1Ids\",JSON.stringify(b.data.map(s=>s.id)));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "18 Pagination page 2",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students?page=2&per_page=3"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Second page IDs do not overlap\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  const b=pm.response.json();",
+              "  const old=JSON.parse(pm.collectionVariables.get(\"page1Ids\")||\"[]\");",
+              "  pm.expect(b.meta.current_page).to.eql(2);",
+              "  b.data.forEach(s=>pm.expect(old).not.to.include(s.id));",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "19 Reject invalid sort",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students?sort=password"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Sort whitelist rejects password\",()=>{",
+              "  pm.response.to.have.status(422);",
+              "  pm.expect(pm.response.json().errors).to.have.property(\"sort\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "20 Reject invalid per_page",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students?per_page=500"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Page limit rejects 500\",()=>{",
+              "  pm.response.to.have.status(422);",
+              "  pm.expect(pm.response.json().errors).to.have.property(\"per_page\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "21 Unknown student",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/99999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Missing student is 404\",()=>pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "22 Reject invalid faculty",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Invalid Faculty\",\n  \"faculty\": \"Medicine\",\n  \"classYear\": 2027,\n  \"quote\": \"No\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Faculty whitelist enforced\",()=>{",
+              "  pm.response.to.have.status(422);",
+              "  pm.expect(pm.response.json().errors).to.have.property(\"faculty\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "23 Reject invalid year",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Invalid Year\",\n  \"faculty\": \"Business\",\n  \"classYear\": \"abc\",\n  \"quote\": \"No\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Year must be numeric\",()=>{",
+              "  pm.response.to.have.status(422);",
+              "  pm.expect(pm.response.json().errors).to.have.property(\"classYear\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "24 PUT requires quote",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/{{studentId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Incomplete\",\n  \"faculty\": \"Business\",\n  \"classYear\": 2029\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"PUT requires all core fields\",()=>{",
+              "  pm.response.to.have.status(422);",
+              "  pm.expect(pm.response.json().errors).to.have.property(\"quote\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "25 PATCH only quote",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/{{studentId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quote\": \"Changed quote\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"PATCH only changed quote\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  const d=pm.response.json().data;",
+              "  pm.expect(d.quote).to.eql(\"Changed quote\");",
+              "  pm.expect(d.name).to.eql(\"Hana Updated\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "26 Upload PNG — select file in Postman Desktop",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/{{studentId}}/photo",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Cloudinary photo uploaded\",()=>{",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().data.photo).to.match(/^https:\\/\\/res\\.cloudinary\\.com\\//);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "27 Reject TXT — select file in Postman Desktop",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/{{studentId}}/photo",
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "photo",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"TXT rejected as invalid photo\",()=>{",
+              "  pm.response.to.have.status(422);",
+              "  pm.expect(pm.response.json().errors).to.have.property(\"photo\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "28 Delete student",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Delete 204 no content\",()=>{",
+              "  pm.response.to.have.status(204);",
+              "  pm.expect(pm.response.text()).to.eql(\"\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "29 Read deleted student",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/students/{{studentId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Deleted student is 404\",()=>pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ],
+      "response": []
+    }
+  ]
+}
